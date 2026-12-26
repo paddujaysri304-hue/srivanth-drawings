@@ -1,1190 +1,651 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Srivanth — Drawn Wallpapers</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        // Configure Tailwind CSS with Inter font and class-based dark mode
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.12)',
-                        'card-hover': '0 22px 45px -15px rgba(79, 70, 229, 0.22)',
-                    }
-                }
-            }
-        };
-    </script>
-    <style>
-        /* Custom subtle scrollbar and smooth visual polish */
-        body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-        }
-        .wallpaper-stage svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Srivanth — Drawn Wallpapers</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --badge-bg: #eef2ff;
+      --badge-text: #4338ca;
+      --shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --badge-bg: rgba(99, 102, 241, 0.16);
+      --badge-text: #a5b4fc;
+      --shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-title { font-weight: 700; font-size: 17px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .profile-card {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-pic {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent);
+      background: var(--surface-2);
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .profile-desc {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 72ch;
+    }
+
+    .section-head {
+      margin-top: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h1 { font-size: 28px; }
+    .section-head p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    .filters {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .grid {
+      margin-top: 22px;
+      margin-bottom: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-3px); }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-ratio {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--badge-text);
+    }
+
+    .card-title { font-size: 17px; font-weight: 700; }
+    .card-desc { font-size: 13px; color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-box {
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .preview-box img {
+      max-width: 100%;
+      max-height: 55vh;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .preview-box.mode-desktop img {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .preview-box.mode-lockscreen img {
+      aspect-ratio: 9 / 16;
+      height: 440px;
+      width: auto;
+      object-fit: cover;
+    }
+
+    @media (max-width: 640px) {
+      .profile-card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .profile-meta { justify-content: center; }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white transition-colors duration-300">
-
-    <!-- Sticky Header with Light/Dark Theme Toggle -->
-    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-            <!-- Brand Identity -->
-            <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
-                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-fuchsia-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
-                    </svg>
-                </span>
-                <div class="leading-tight">
-                    <span class="block font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white">Srivanth</span>
-                    <span class="block text-[11px] font-medium text-indigo-600 dark:text-indigo-400">Drawn Wallpapers</span>
-                </div>
-            </a>
-
-            <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
-                <a href="#profile" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/70 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-900 transition-colors">About Srivanth</a>
-                <a href="#gallery" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-indigo-50/70 dark:text-slate-300 dark:hover:text-indigo-400 dark:hover:bg-slate-900 transition-colors">Drawing Collection</a>
-            </nav>
-
-            <!-- Light/Dark Theme Toggle Button -->
-            <button id="themeToggleBtn" type="button" aria-label="Toggle Light or Dark Theme"
-                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
-                <!-- Sun Icon (shown in Dark mode) -->
-                <svg id="sunIcon" class="w-4 h-4 hidden text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                </svg>
-                <!-- Moon Icon (shown in Light mode) -->
-                <svg id="moonIcon" class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                </svg>
-                <span id="themeLabel">Dark</span>
-            </button>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="brand-icon">S</div>
+        <div>
+          <div class="brand-title">Srivanth — Drawn Wallpapers</div>
+          <div class="brand-sub">Original Hand-Drawn Art</div>
         </div>
-    </header>
-
-    <main id="top">
-        <!-- Hero Section -->
-        <section class="relative overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-20 border-b border-slate-200/70 dark:border-slate-800/70">
-            <div class="absolute inset-0 pointer-events-none opacity-40 dark:opacity-25">
-                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-indigo-400/30 blur-3xl"></div>
-                <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-fuchsia-400/25 blur-3xl"></div>
-            </div>
-
-            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80">
-                            <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
-                            Hand-Drawn Art &amp; Screen Wallpapers by Srivanth B
-                        </div>
-                        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                            Hand-drawn sketches turned into <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">desktop &amp; lockscreen</span> wallpapers.
-                        </h1>
-                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
-                            Explore Srivanth B’s original drawings—from bold dual-color warriors, anime heroes, and mythological art to detailed pencil sketches of peacocks, honeybees, and portraits—previewed on real screens with instant PNG export.
-                        </p>
-                        <div class="flex flex-wrap items-center gap-3 pt-1">
-                            <a href="#gallery" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition-all">
-                                Explore Drawings
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                                </svg>
-                            </a>
-                            <a href="#profile" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all">
-                                Meet Srivanth B
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Hero Highlight Card -->
-                    <div class="lg:col-span-5">
-                        <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-5 shadow-soft">
-                            <div class="flex items-center justify-between mb-3">
-                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Artist Spotlight</span>
-                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70">Class 4th C</span>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-extrabold text-xl shrink-0 shadow">
-                                    SB
-                                </div>
-                                <div>
-                                    <h2 class="text-xl font-bold text-slate-900 dark:text-white">Srivanth B</h2>
-                                    <p class="text-sm text-slate-600 dark:text-slate-400">Born 27 July 2017 • Young Artist</p>
-                                </div>
-                            </div>
-                            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-center">
-                                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-                                    <div class="text-lg font-extrabold text-indigo-600 dark:text-indigo-400" id="heroDrawingCount">9</div>
-                                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Drawings</div>
-                                </div>
-                                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-                                    <div class="text-lg font-extrabold text-purple-600 dark:text-purple-400">16:9</div>
-                                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Desktop View</div>
-                                </div>
-                                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70">
-                                    <div class="text-lg font-extrabold text-fuchsia-600 dark:text-fuchsia-400">9:16</div>
-                                    <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Lockscreen</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Srivanth B's Personal Profile Showcase -->
-        <section id="profile" class="py-14 sm:py-18 border-b border-slate-200/70 dark:border-slate-800/70">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-6 sm:p-10 shadow-soft">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                        <!-- Left: Profile Details -->
-                        <div class="lg:col-span-7 space-y-5">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">
-                                Student &amp; Young Artist Profile
-                            </div>
-                            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                                Srivanth B
-                            </h2>
-                            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Welcome to my personal art showcase! I enjoy drawing characters, anime scenes, mythological figures, insects, birds, and portraits, and turning them into wallpapers that look great on both computers and phones.
-                            </p>
-
-                            <!-- Required Details Grid -->
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
-                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Name</div>
-                                    <div class="mt-1 text-base font-bold text-slate-900 dark:text-white">Srivanth B</div>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Date of Birth</div>
-                                    <div class="mt-1 text-base font-bold text-slate-900 dark:text-white">27 July 2017</div>
-                                </div>
-                                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
-                                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Class</div>
-                                    <div class="mt-1 text-base font-bold text-slate-900 dark:text-white">4th C</div>
-                                </div>
-                            </div>
-
-                            <!-- Photo Override & Reset Controls -->
-                            <div class="flex flex-wrap items-center gap-3 pt-2">
-                                <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer transition-colors shadow-sm">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                    </svg>
-                                    <span>Update Profile Photo</span>
-                                    <input id="profilePhotoInput" type="file" accept="image/*" class="hidden">
-                                </label>
-                                <button id="resetProfilePhotoBtn" type="button"
-                                    class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors cursor-pointer">
-                                    Reset to Default Picture
-                                </button>
-                                <span id="profilePhotoStatus" class="text-xs text-slate-500 dark:text-slate-400"></span>
-                            </div>
-                        </div>
-
-                        <!-- Right: Permanently Embedded SVG Illustration matching WhatsApp Image 2026-12-25 at 5.53.00 PM.jpeg -->
-                        <div class="lg:col-span-5">
-                            <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shadow-md">
-                                <div id="profilePictureContainer" class="aspect-[4/3] w-full relative overflow-hidden">
-                                    <!-- Custom uploaded profile photo (when set in localStorage) -->
-                                    <img id="customProfilePhotoImg" src="" alt="Srivanth B custom profile photo" class="hidden w-full h-full object-cover">
-
-                                    <!-- Default Permanently Embedded SVG Illustration matching WhatsApp Image 2026-12-25 at 5.53.00 PM.jpeg -->
-                                    <svg id="defaultSrivanthProfileSvg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover" role="img" aria-label="Srivanth B standing outdoors near a stone water wall and green lawn in a black spider emblem t-shirt and red shorts">
-                                        <defs>
-                                            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#60a5fa"/>
-                                                <stop offset="65%" stop-color="#93c5fd"/>
-                                                <stop offset="100%" stop-color="#dbeafe"/>
-                                            </linearGradient>
-                                            <linearGradient id="pavementGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#d6d3d1"/>
-                                                <stop offset="100%" stop-color="#e7e5e4"/>
-                                            </linearGradient>
-                                        </defs>
-
-                                        <!-- Bright Blue Sky -->
-                                        <rect x="0" y="0" width="800" height="320" fill="url(#skyGrad)"/>
-
-                                        <!-- Background Trees & Foliage -->
-                                        <g fill="#4d7c0f" opacity="0.85">
-                                            <ellipse cx="90" cy="150" rx="120" ry="95"/>
-                                            <ellipse cx="220" cy="120" rx="140" ry="110"/>
-                                            <ellipse cx="640" cy="130" rx="150" ry="115"/>
-                                            <ellipse cx="750" cy="175" rx="110" ry="95"/>
-                                        </g>
-                                        <g fill="#65a30d" opacity="0.75">
-                                            <ellipse cx="140" cy="185" rx="100" ry="70"/>
-                                            <ellipse cx="680" cy="185" rx="120" ry="75"/>
-                                        </g>
-
-                                        <!-- Dark Stone Water Wall -->
-                                        <rect x="10" y="255" width="780" height="125" fill="#44403c"/>
-                                        <g stroke="#292524" stroke-width="2" opacity="0.6">
-                                            <line x1="90" y1="255" x2="90" y2="380"/>
-                                            <line x1="185" y1="255" x2="185" y2="380"/>
-                                            <line x1="280" y1="255" x2="280" y2="380"/>
-                                            <line x1="375" y1="255" x2="375" y2="380"/>
-                                            <line x1="470" y1="255" x2="470" y2="380"/>
-                                            <line x1="565" y1="255" x2="565" y2="380"/>
-                                            <line x1="660" y1="255" x2="660" y2="380"/>
-                                        </g>
-                                        <!-- Subtle Water Trickles on Stone Wall -->
-                                        <g stroke="#bae6fd" stroke-width="2" opacity="0.45" stroke-dasharray="6 4">
-                                            <line x1="245" y1="285" x2="245" y2="365"/>
-                                            <line x1="255" y1="285" x2="255" y2="365"/>
-                                            <line x1="445" y1="285" x2="445" y2="365"/>
-                                            <line x1="455" y1="285" x2="455" y2="365"/>
-                                        </g>
-
-                                        <!-- Trimmed Shrub on Right -->
-                                        <ellipse cx="685" cy="335" rx="46" ry="26" fill="#3f6212"/>
-                                        <ellipse cx="685" cy="308" rx="38" ry="22" fill="#4d7c0f"/>
-                                        <ellipse cx="685" cy="285" rx="28" ry="18" fill="#65a30d"/>
-
-                                        <!-- Green Lawn & Garden Strip -->
-                                        <rect x="0" y="365" width="800" height="90" fill="#84cc16"/>
-                                        <rect x="0" y="362" width="800" height="16" fill="#bef264" opacity="0.7"/>
-                                        <!-- Hedge Border -->
-                                        <rect x="0" y="425" width="800" height="32" fill="#4d7c0f"/>
-
-                                        <!-- Stone Curb & Sunny Paved Walkway -->
-                                        <rect x="0" y="452" width="800" height="16" fill="#57534e"/>
-                                        <polygon points="0,468 800,468 800,600 0,600" fill="url(#pavementGrad)"/>
-                                        <!-- Shadow cast on walkway -->
-                                        <polygon points="315,535 395,535 450,585 330,585" fill="#78716c" opacity="0.35"/>
-
-                                        <!-- Vertical Flag / Light Poles -->
-                                        <line x1="32" y1="0" x2="32" y2="452" stroke="#cbd5e1" stroke-width="5"/>
-                                        <line x1="415" y1="0" x2="415" y2="375" stroke="#cbd5e1" stroke-width="5"/>
-                                        <line x1="728" y1="0" x2="728" y2="430" stroke="#cbd5e1" stroke-width="5"/>
-
-                                        <!-- Srivanth B Character Illustration -->
-                                        <g id="srivanth-figure" transform="translate(320, 302)">
-                                            <!-- Legs -->
-                                            <path d="M18,122 L10,205 L24,205 L34,128 Z" fill="#d99b72"/>
-                                            <path d="M42,122 L62,202 L76,198 L56,122 Z" fill="#d99b72"/>
-
-                                            <!-- Blue Sneakers -->
-                                            <g transform="translate(2, 200)">
-                                                <rect x="0" y="0" width="28" height="14" rx="6" fill="#2563eb"/>
-                                                <rect x="0" y="11" width="28" height="4" rx="2" fill="#f8fafc"/>
-                                            </g>
-                                            <g transform="translate(56, 194)">
-                                                <rect x="0" y="0" width="30" height="14" rx="6" fill="#2563eb"/>
-                                                <rect x="0" y="11" width="30" height="4" rx="2" fill="#f8fafc"/>
-                                            </g>
-
-                                            <!-- Red Shorts -->
-                                            <path d="M12,84 L62,84 L68,128 L42,128 L37,104 L32,128 L8,128 Z" fill="#ef4444"/>
-
-                                            <!-- Black T-Shirt -->
-                                            <path d="M8,32 L66,32 L72,88 L4,88 Z" fill="#18181b"/>
-
-                                            <!-- Red Spider Emblem on T-Shirt -->
-                                            <g transform="translate(37, 58)" stroke="#ef4444" stroke-width="2.4" fill="none" stroke-linecap="round">
-                                                <ellipse cx="0" cy="0" rx="6" ry="9" fill="#ef4444"/>
-                                                <path d="M-5,-4 Q-15,-12 -18,-18"/>
-                                                <path d="M-6,0 Q-17,-2 -21,-6"/>
-                                                <path d="M-5,4 Q-15,8 -19,14"/>
-                                                <path d="M5,-4 Q15,-12 18,-18"/>
-                                                <path d="M6,0 Q17,-2 21,-6"/>
-                                                <path d="M5,4 Q15,8 19,14"/>
-                                            </g>
-
-                                            <!-- Arms (Left arm on hip, right arm down) -->
-                                            <path d="M8,35 L-10,68 L14,76 L18,67 L3,62 L15,42 Z" fill="#d99b72"/>
-                                            <path d="M66,35 L78,78 L66,82 L58,44 Z" fill="#d99b72"/>
-
-                                            <!-- Neck & Head -->
-                                            <rect x="30" y="22" width="14" height="12" rx="4" fill="#d99b72"/>
-                                            <ellipse cx="37" cy="10" rx="16" ry="19" fill="#e0a47c"/>
-
-                                            <!-- Hair -->
-                                            <path d="M21,8 C20,-8 54,-8 53,8 C48,-1 26,-1 21,8 Z" fill="#1c1917"/>
-
-                                            <!-- Dark Sunglasses & Smile -->
-                                            <rect x="24" y="5" width="11" height="7" rx="2" fill="#09090b"/>
-                                            <rect x="39" y="5" width="11" height="7" rx="2" fill="#09090b"/>
-                                            <line x1="35" y1="8" x2="39" y2="8" stroke="#09090b" stroke-width="2"/>
-                                            <path d="M32,18 Q37,22 42,18" stroke="#7c2d12" stroke-width="2" fill="none" stroke-linecap="round"/>
-                                        </g>
-                                    </svg>
-                                </div>
-                                <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/90 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-600 dark:text-slate-300">
-                                    <span class="font-medium">Srivanth B • Outdoor Portrait</span>
-                                    <span class="text-slate-400">27 July 2017 • 4th C</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Uploaded Drawing Collection & Filters -->
-        <section id="gallery" class="py-14 sm:py-20">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Original Artworks</span>
-                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
-                            Srivanth’s Drawing Collection
-                        </h2>
-                        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1.5">
-                            Click any drawing to preview in Full Artwork, 16:9 Desktop, or 9:16 Mobile Lockscreen view, attach your scanned/camera photo, or export as PNG.
-                        </p>
-                    </div>
-                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300" id="resultsCounter">
-                        Showing 9 of 9 drawings
-                    </div>
-                </div>
-
-                <!-- Filter Bar: Category + Aspect Ratio -->
-                <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 p-4 mb-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
-                    <!-- Category Filter Pills -->
-                    <div class="flex flex-wrap items-center gap-2" id="categoryFilterGroup" role="group" aria-label="Filter by category">
-                        <button type="button" data-category="All" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">All</button>
-                        <button type="button" data-category="Characters & Anime" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">Characters &amp; Anime</button>
-                        <button type="button" data-category="Nature & Mythology" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">Nature &amp; Mythology</button>
-                        <button type="button" data-category="Portraits" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">Portraits</button>
-                    </div>
-
-                    <!-- Aspect Ratio Filter Pills -->
-                    <div class="flex flex-wrap items-center gap-2" id="ratioFilterGroup" role="group" aria-label="Filter by aspect ratio">
-                        <span class="text-xs font-semibold text-slate-400 dark:text-slate-500 mr-1">Ratio:</span>
-                        <button type="button" data-ratio="All" class="ratio-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">All</button>
-                        <button type="button" data-ratio="16:9" class="ratio-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">16:9 Desktop</button>
-                        <button type="button" data-ratio="9:16" class="ratio-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">9:16 Lockscreen</button>
-                    </div>
-                </div>
-
-                <!-- Drawings Grid -->
-                <div id="drawingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                    <!-- Populated dynamically via JavaScript -->
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
-            <div>
-                <span class="font-bold text-slate-800 dark:text-slate-200">Srivanth B</span> • Class 4th C • Born 27 July 2017
-            </div>
-            <div>
-                Srivanth — Drawn Wallpapers Showcase
-            </div>
-        </div>
-    </footer>
-
-    <!-- Lightbox Previewer Modal -->
-    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-        <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-7">
-            <!-- Modal Header -->
-            <div class="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span id="lightboxCategory" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300"></span>
-                        <span id="lightboxRatioBadge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"></span>
-                    </div>
-                    <h3 id="lightboxTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2"></h3>
-                    <p id="lightboxDesc" class="text-sm text-slate-600 dark:text-slate-400 mt-1"></p>
-                </div>
-
-                <button id="closeLightboxBtn" type="button" aria-label="Close Preview"
-                    class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- View Mode Switcher & PNG Export -->
-            <div class="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-slate-200 dark:border-slate-800">
-                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Wallpaper Mockup Mode">
-                    <button type="button" data-view="full" class="view-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                        Full Artwork
-                    </button>
-                    <button type="button" data-view="desktop" class="view-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                        16:9 Desktop
-                    </button>
-                    <button type="button" data-view="lockscreen" class="view-mode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
-                        9:16 Lockscreen
-                    </button>
-                </div>
-
-                <button id="exportPngBtn" type="button"
-                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                    </svg>
-                    <span>Export PNG</span>
-                </button>
-            </div>
-
-            <!-- Stage Container -->
-            <div class="wallpaper-stage pt-6 flex flex-col items-center justify-center min-h-[340px]">
-                <!-- Full Artwork View -->
-                <div id="viewFullContainer" class="w-full max-w-2xl rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-md p-3 flex items-center justify-center">
-                    <img id="lightboxFullImg" src="" alt="" class="hidden max-h-[58vh] w-auto object-contain rounded-xl">
-                    <div id="lightboxFullPlaceholder" class="w-full aspect-[4/3]"></div>
-                </div>
-
-                <!-- 16:9 Desktop Mockup -->
-                <div id="viewDesktopContainer" class="hidden w-full max-w-3xl">
-                    <div class="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-900 border-4 border-slate-800 dark:border-slate-700 shadow-xl">
-                        <img id="lightboxDesktopImg" src="" alt="" class="hidden w-full h-full object-cover">
-                        <div id="lightboxDesktopPlaceholder" class="w-full h-full"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-slate-950/75 via-slate-950/30 to-transparent flex items-center justify-between text-white text-xs">
-                            <span class="font-semibold">Desktop Wallpaper • 16:9</span>
-                            <span id="lightboxDesktopTitle" class="opacity-90"></span>
-                        </div>
-                    </div>
-                    <div class="mx-auto w-28 h-4 bg-slate-700 dark:bg-slate-600 rounded-b-lg"></div>
-                    <div class="mx-auto w-44 h-2 bg-slate-800 dark:bg-slate-500 rounded-full"></div>
-                </div>
-
-                <!-- 9:16 Mobile Lockscreen Mockup -->
-                <div id="viewLockscreenContainer" class="hidden">
-                    <div class="relative w-[240px] sm:w-[270px] aspect-[9/16] rounded-[2.25rem] overflow-hidden bg-slate-950 border-[6px] border-slate-800 dark:border-slate-700 shadow-2xl">
-                        <img id="lightboxLockscreenImg" src="" alt="" class="hidden w-full h-full object-cover">
-                        <div id="lightboxLockscreenPlaceholder" class="w-full h-full"></div>
-                        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-slate-950/65 pointer-events-none flex flex-col justify-between p-5 text-white text-center">
-                            <div class="pt-3">
-                                <div class="text-xs font-medium tracking-wide uppercase opacity-90 drop-shadow">Friday, 25 Dec</div>
-                                <div class="text-3xl font-extrabold tracking-tight mt-0.5 drop-shadow">09:41</div>
-                            </div>
-                            <div class="pb-1">
-                                <div class="mx-auto w-24 h-1 rounded-full bg-white/80"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <p id="lightboxStatusText" class="mt-4 text-xs text-slate-500 dark:text-slate-400 text-center"></p>
-            </div>
-        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About Srivanth</a>
+        <a href="#collection">Drawing Collection</a>
+        <button class="btn" id="themeToggle" type="button">Dark</button>
+      </nav>
     </div>
-
-    <script>
-        /**
-         * Srivanth B's 9 original drawings in exact sequence.
-         * Drawing 9 is titled "Iron Man".
-         */
-        const DRAWINGS = [
-            {
-                id: 1,
-                title: "Dual-Color Split Warrior",
-                category: "Characters & Anime",
-                ratio: "9:16",
-                description: "Bold dual-color split artwork contrasting deep crimson red and emerald green with dark shading.",
-                accentFrom: "#dc2626",
-                accentTo: "#059669"
-            },
-            {
-                id: 2,
-                title: "Honeybee Pencil Sketch",
-                category: "Nature & Mythology",
-                ratio: "9:16",
-                description: "Detailed hand-drawn honeybee sketch with delicate wings, antennae, and striped abdomen.",
-                accentFrom: "#f59e0b",
-                accentTo: "#78350f"
-            },
-            {
-                id: 3,
-                title: "Peacock & Blooms",
-                category: "Nature & Mythology",
-                ratio: "9:16",
-                description: "Shaded pencil peacock drawing framed by blossoms and leaves, titled Peacock.",
-                accentFrom: "#0284c7",
-                accentTo: "#0d9488"
-            },
-            {
-                id: 4,
-                title: "Goku Winter Sketch",
-                category: "Characters & Anime",
-                ratio: "9:16",
-                description: "Expressive character sketch of Goku in festive winter trim alongside a companion figure.",
-                accentFrom: "#ea580c",
-                accentTo: "#b91c1c"
-            },
-            {
-                id: 5,
-                title: "Shinobi Hand Sign",
-                category: "Characters & Anime",
-                ratio: "9:16",
-                description: "Crisp ink-style line drawing of a headband shinobi character forming a hand sign.",
-                accentFrom: "#4f46e5",
-                accentTo: "#1e293b"
-            },
-            {
-                id: 6,
-                title: "Jay the Superstar",
-                category: "Portraits",
-                ratio: "16:9",
-                description: "Pencil portrait sketch wearing glasses with the handwritten inscription 'Jay the Superstar.'",
-                accentFrom: "#7c3aed",
-                accentTo: "#db2777"
-            },
-            {
-                id: 7,
-                title: "Hanuman Circular Emblem",
-                category: "Nature & Mythology",
-                ratio: "9:16",
-                description: "Circular shaded emblem drawing of Hanuman rendered in warm orange and charcoal pencil tones.",
-                accentFrom: "#ea580c",
-                accentTo: "#334155"
-            },
-            {
-                id: 8,
-                title: "Smiling Lord Krishna",
-                category: "Nature & Mythology",
-                ratio: "9:16",
-                description: "Joyful pencil drawing of Lord Krishna adorned with a peacock feather and beaded necklaces.",
-                accentFrom: "#2563eb",
-                accentTo: "#ca8a04"
-            },
-            {
-                id: 9,
-                title: "Iron Man",
-                category: "Characters & Anime",
-                ratio: "9:16",
-                description: "Hooded character sketch holding an Iron Man mask, signed 'Art by Srivanth' with a smiley face.",
-                accentFrom: "#dc2626",
-                accentTo: "#eab308"
-            }
-        ];
-
-        const STORAGE_KEYS = {
-            THEME: "srivanth_theme_v1",
-            PROFILE_PHOTO: "srivanth_profile_photo_v1",
-            DRAWING_PHOTOS: "srivanth_drawing_photos_v1"
-        };
-
-        const state = {
-            category: "All",
-            ratio: "All",
-            activeDrawingId: null,
-            viewMode: "full",
-            drawingPhotos: {}
-        };
-
-        /**
-         * Safely reads from localStorage with fallback.
-         */
-        function readStorage(key) {
-            try {
-                return window.localStorage.getItem(key);
-            } catch (_) {
-                return null;
-            }
-        }
-
-        /**
-         * Safely writes to localStorage with quota error handling.
-         */
-        function writeStorage(key, value) {
-            try {
-                window.localStorage.setItem(key, value);
-                return true;
-            } catch (_) {
-                return false;
-            }
-        }
-
-        /**
-         * Initializes and toggles Light/Dark theme persisted in localStorage.
-         */
-        function initTheme() {
-            const savedTheme = readStorage(STORAGE_KEYS.THEME);
-            const isDark = savedTheme === "dark";
-            applyTheme(isDark);
-
-            const toggleBtn = document.getElementById("themeToggleBtn");
-            if (toggleBtn) {
-                toggleBtn.addEventListener("click", () => {
-                    const nextDark = !document.documentElement.classList.contains("dark");
-                    applyTheme(nextDark);
-                    writeStorage(STORAGE_KEYS.THEME, nextDark ? "dark" : "light");
-                });
-            }
-        }
-
-        function applyTheme(isDark) {
-            document.documentElement.classList.toggle("dark", isDark);
-            const sunIcon = document.getElementById("sunIcon");
-            const moonIcon = document.getElementById("moonIcon");
-            const label = document.getElementById("themeLabel");
-
-            if (sunIcon) sunIcon.classList.toggle("hidden", !isDark);
-            if (moonIcon) moonIcon.classList.toggle("hidden", isDark);
-            if (label) label.textContent = isDark ? "Light" : "Dark";
-        }
-
-        /**
-         * Creates a clean placeholder visual for a drawing card when no custom photo is attached yet.
-         */
-        function createPlaceholderSvg(drawing) {
-            const safeTitle = escapeXml(drawing.title);
-            const safeRatio = escapeXml(drawing.ratio);
-            return `
-                <svg viewBox="0 0 600 750" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeTitle} card preview">
-                    <defs>
-                        <linearGradient id="bg-${drawing.id}" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="${drawing.accentFrom}"/>
-                            <stop offset="100%" stop-color="${drawing.accentTo}"/>
-                        </linearGradient>
-                    </defs>
-                    <rect width="600" height="750" fill="url(#bg-${drawing.id})"/>
-                    <rect x="28" y="28" width="544" height="694" rx="28" fill="#0f172a" fill-opacity="0.32" stroke="#ffffff" stroke-opacity="0.25" stroke-width="2"/>
-                    <circle cx="300" cy="310" r="96" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.4" stroke-width="2"/>
-                    <text x="300" y="298" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="38" font-weight="800">#0${drawing.id}</text>
-                    <text x="300" y="336" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="16" font-weight="600" opacity="0.9">${safeRatio}</text>
-                    <text x="300" y="468" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="28" font-weight="800">${safeTitle}</text>
-                    <text x="300" y="506" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="15" font-weight="500" opacity="0.85">Attach Photo or Preview Wallpaper</text>
-                </svg>
-            `;
-        }
-
-        function escapeXml(str) {
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;");
-        }
-
-        /**
-         * Initializes profile photo upload & reset with localStorage persistence.
-         */
-        function initProfilePhoto() {
-            const customImg = document.getElementById("customProfilePhotoImg");
-            const defaultSvg = document.getElementById("defaultSrivanthProfileSvg");
-            const fileInput = document.getElementById("profilePhotoInput");
-            const resetBtn = document.getElementById("resetProfilePhotoBtn");
-            const statusEl = document.getElementById("profilePhotoStatus");
-
-            function syncProfilePhotoDisplay(dataUrl) {
-                if (dataUrl && customImg && defaultSvg) {
-                    customImg.src = dataUrl;
-                    customImg.classList.remove("hidden");
-                    defaultSvg.classList.add("hidden");
-                    if (statusEl) statusEl.textContent = "Custom photo active (saved locally)";
-                } else if (customImg && defaultSvg) {
-                    customImg.src = "";
-                    customImg.classList.add("hidden");
-                    defaultSvg.classList.remove("hidden");
-                    if (statusEl) statusEl.textContent = "Showing default picture";
-                }
-            }
-
-            const savedPhoto = readStorage(STORAGE_KEYS.PROFILE_PHOTO);
-            syncProfilePhotoDisplay(savedPhoto);
-
-            if (fileInput) {
-                fileInput.addEventListener("change", (event) => {
-                    const file = event.target.files && event.target.files[0];
-                    if (!file) return;
-
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                        const result = typeof reader.result === "string" ? reader.result : "";
-                        if (!result) return;
-                        const saved = writeStorage(STORAGE_KEYS.PROFILE_PHOTO, result);
-                        syncProfilePhotoDisplay(result);
-                        if (statusEl) {
-                            statusEl.textContent = saved
-                                ? `Updated with "${file.name}"`
-                                : `Updated with "${file.name}" (session only — storage limit reached)`;
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                    event.target.value = "";
-                });
-            }
-
-            if (resetBtn) {
-                resetBtn.addEventListener("click", () => {
-                    try {
-                        window.localStorage.removeItem(STORAGE_KEYS.PROFILE_PHOTO);
-                    } catch (_) {}
-                    syncProfilePhotoDisplay(null);
-                });
-            }
-        }
-
-        /**
-         * Loads saved per-drawing photos from localStorage.
-         */
-        function loadSavedDrawingPhotos() {
-            const raw = readStorage(STORAGE_KEYS.DRAWING_PHOTOS);
-            if (!raw) return;
-            try {
-                const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed === "object") {
-                    state.drawingPhotos = parsed;
-                }
-            } catch (_) {
-                state.drawingPhotos = {};
-            }
-        }
-
-        function saveDrawingPhotos() {
-            return writeStorage(STORAGE_KEYS.DRAWING_PHOTOS, JSON.stringify(state.drawingPhotos));
-        }
-
-        /**
-         * Renders the 9 drawing cards into #drawingsGrid.
-         */
-        function renderDrawings() {
-            const grid = document.getElementById("drawingsGrid");
-            if (!grid) return;
-
-            const filtered = DRAWINGS.filter((item) => {
-                const matchesCat = state.category === "All" || item.category === state.category;
-                const matchesRatio = state.ratio === "All" || item.ratio === state.ratio;
-                return matchesCat && matchesRatio;
-            });
-
-            const counterEl = document.getElementById("resultsCounter");
-            if (counterEl) {
-                counterEl.textContent = `Showing ${filtered.length} of ${DRAWINGS.length} drawings`;
-            }
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
-                        <p class="text-lg font-bold text-slate-900 dark:text-white">No drawings match this filter combination.</p>
-                        <p class="text-sm text-slate-500 dark:text-slate-400">Try selecting another category or aspect ratio filter.</p>
-                        <button id="resetAllFiltersBtn" type="button" class="mt-2 inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
-                            Reset Filters
-                        </button>
-                    </div>
-                `;
-                document.getElementById("resetAllFiltersBtn")?.addEventListener("click", () => {
-                    state.category = "All";
-                    state.ratio = "All";
-                    updateFilterButtonStyles();
-                    renderDrawings();
-                });
-                return;
-            }
-
-            grid.innerHTML = filtered.map((drawing) => {
-                const customUrl = state.drawingPhotos[drawing.id];
-                const hasCustom = Boolean(customUrl);
-
-                return `
-                    <article class="group rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 overflow-hidden shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                        <!-- Artwork Preview Surface -->
-                        <div class="relative aspect-[4/5] w-full bg-slate-100 dark:bg-slate-800 overflow-hidden cursor-pointer" data-open-lightbox="${drawing.id}">
-                            ${
-                                hasCustom
-                                    ? `<img src="${customUrl}" alt="${escapeXml(drawing.title)} by Srivanth B" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">`
-                                    : `<div class="w-full h-full group-hover:scale-105 transition-transform duration-500">${createPlaceholderSvg(drawing)}</div>`
-                            }
-
-                            <!-- Top Badges -->
-                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-950/75 text-white backdrop-blur-xs">
-                                    Drawing #${drawing.id}
-                                </span>
-                                <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-100 shadow-xs">
-                                    ${drawing.ratio}
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Card Content -->
-                        <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-                            <div>
-                                <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                                    ${escapeXml(drawing.category)}
-                                </div>
-                                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-1">
-                                    ${escapeXml(drawing.title)}
-                                </h3>
-                                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
-                                    ${escapeXml(drawing.description)}
-                                </p>
-                            </div>
-
-                            <!-- Card Actions: Preview, Upload Photo, Clear Photo -->
-                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-                                <button type="button" data-open-lightbox="${drawing.id}"
-                                    class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors cursor-pointer">
-                                    Preview Wallpaper
-                                </button>
-
-                                <div class="flex items-center gap-1.5">
-                                    <label class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer transition-colors">
-                                        <span>${hasCustom ? "Change Photo" : "Upload Photo"}</span>
-                                        <input type="file" accept="image/*" class="hidden card-photo-input" data-drawing-id="${drawing.id}">
-                                    </label>
-
-                                    ${
-                                        hasCustom
-                                            ? `<button type="button" data-clear-photo="${drawing.id}" title="Remove uploaded photo"
-                                                class="px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/50 transition-colors cursor-pointer">
-                                                Clear
-                                            </button>`
-                                            : ""
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                `;
-            }).join("");
-
-            // Bind lightbox open triggers
-            grid.querySelectorAll("[data-open-lightbox]").forEach((el) => {
-                el.addEventListener("click", () => {
-                    const id = Number(el.getAttribute("data-open-lightbox"));
-                    openLightbox(id);
-                });
-            });
-
-            // Bind per-card file uploads
-            grid.querySelectorAll(".card-photo-input").forEach((input) => {
-                input.addEventListener("change", (event) => {
-                    const file = event.target.files && event.target.files[0];
-                    const id = Number(input.getAttribute("data-drawing-id"));
-                    if (!file || !id) return;
-
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                        const dataUrl = typeof reader.result === "string" ? reader.result : "";
-                        if (!dataUrl) return;
-                        state.drawingPhotos[id] = dataUrl;
-                        saveDrawingPhotos();
-                        renderDrawings();
-                        if (state.activeDrawingId === id) {
-                            renderLightboxMedia();
-                        }
-                    };
-                    reader.readAsDataURL(file);
-                    event.target.value = "";
-                });
-            });
-
-            // Bind per-card photo clear buttons
-            grid.querySelectorAll("[data-clear-photo]").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    const id = Number(btn.getAttribute("data-clear-photo"));
-                    delete state.drawingPhotos[id];
-                    saveDrawingPhotos();
-                    renderDrawings();
-                    if (state.activeDrawingId === id) {
-                        renderLightboxMedia();
-                    }
-                });
-            });
-        }
-
-        /**
-         * Initializes Category and Aspect Ratio filter buttons.
-         */
-        function initFilters() {
-            document.querySelectorAll(".cat-btn").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    state.category = btn.getAttribute("data-category") || "All";
-                    updateFilterButtonStyles();
-                    renderDrawings();
-                });
-            });
-
-            document.querySelectorAll(".ratio-btn").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    state.ratio = btn.getAttribute("data-ratio") || "All";
-                    updateFilterButtonStyles();
-                    renderDrawings();
-                });
-            });
-
-            updateFilterButtonStyles();
-        }
-
-        function updateFilterButtonStyles() {
-            const activeClasses = ["bg-indigo-600", "text-white", "shadow-xs"];
-            const inactiveClasses = [
-                "bg-slate-100",
-                "dark:bg-slate-800",
-                "text-slate-700",
-                "dark:text-slate-300",
-                "hover:bg-slate-200",
-                "dark:hover:bg-slate-700"
-            ];
-
-            document.querySelectorAll(".cat-btn").forEach((btn) => {
-                const isSelected = btn.getAttribute("data-category") === state.category;
-                btn.classList.remove(...activeClasses, ...inactiveClasses);
-                btn.classList.add(...(isSelected ? activeClasses : inactiveClasses));
-            });
-
-            document.querySelectorAll(".ratio-btn").forEach((btn) => {
-                const isSelected = btn.getAttribute("data-ratio") === state.ratio;
-                btn.classList.remove(...activeClasses, ...inactiveClasses);
-                btn.classList.add(...(isSelected ? activeClasses : inactiveClasses));
-            });
-        }
-
-        /**
-         * Lightbox Previewer controls: Full Artwork, 16:9 Desktop, 9:16 Lockscreen, and PNG export.
-         */
-        function initLightbox() {
-            const modal = document.getElementById("lightboxModal");
-            const closeBtn = document.getElementById("closeLightboxBtn");
-            const exportBtn = document.getElementById("exportPngBtn");
-
-            if (closeBtn) {
-                closeBtn.addEventListener("click", closeLightbox);
-            }
-
-            if (modal) {
-                modal.addEventListener("click", (event) => {
-                    if (event.target === modal) {
-                        closeLightbox();
-                    }
-                });
-            }
-
-            document.addEventListener("keydown", (event) => {
-                if (event.key === "Escape" && modal && !modal.classList.contains("hidden")) {
-                    closeLightbox();
-                }
-            });
-
-            document.querySelectorAll(".view-mode-btn").forEach((btn) => {
-                btn.addEventListener("click", () => {
-                    state.viewMode = btn.getAttribute("data-view") || "full";
-                    updateViewModeTabs();
-                    renderLightboxMedia();
-                });
-            });
-
-            if (exportBtn) {
-                exportBtn.addEventListener("click", exportCurrentViewAsPng);
-            }
-
-            updateViewModeTabs();
-        }
-
-        function openLightbox(drawingId) {
-            const item = DRAWINGS.find((d) => d.id === drawingId);
-            if (!item) return;
-
-            state.activeDrawingId = item.id;
-            state.viewMode = "full";
-
-            const modal = document.getElementById("lightboxModal");
-            document.getElementById("lightboxCategory").textContent = item.category;
-            document.getElementById("lightboxRatioBadge").textContent = `Recommended: ${item.ratio}`;
-            document.getElementById("lightboxTitle").textContent = `#${item.id} — ${item.title}`;
-            document.getElementById("lightboxDesc").textContent = item.description;
-            document.getElementById("lightboxDesktopTitle").textContent = item.title;
-            document.getElementById("lightboxStatusText").textContent = "";
-
-            updateViewModeTabs();
-            renderLightboxMedia();
-
-            if (modal) {
-                modal.classList.remove("hidden");
-                modal.classList.add("flex");
-            }
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById("lightboxModal");
-            if (modal) {
-                modal.classList.add("hidden");
-                modal.classList.remove("flex");
-            }
-            state.activeDrawingId = null;
-        }
-
-        function updateViewModeTabs() {
-            const activeClasses = ["bg-indigo-600", "text-white", "shadow-xs"];
-            const inactiveClasses = [
-                "bg-slate-100",
-                "dark:bg-slate-800",
-                "text-slate-700",
-                "dark:text-slate-300",
-                "hover:bg-slate-200",
-                "dark:hover:bg-slate-700"
-            ];
-
-            document.querySelectorAll(".view-mode-btn").forEach((btn) => {
-                const mode = btn.getAttribute("data-view");
-                const isSelected = mode === state.viewMode;
-                btn.classList.remove(...activeClasses, ...inactiveClasses);
-                btn.classList.add(...(isSelected ? activeClasses : inactiveClasses));
-            });
-
-            document.getElementById("viewFullContainer")?.classList.toggle("hidden", state.viewMode !== "full");
-            document.getElementById("viewDesktopContainer")?.classList.toggle("hidden", state.viewMode !== "desktop");
-            document.getElementById("viewLockscreenContainer")?.classList.toggle("hidden", state.viewMode !== "lockscreen");
-        }
-
-        function renderLightboxMedia() {
-            const item = DRAWINGS.find((d) => d.id === state.activeDrawingId);
-            if (!item) return;
-
-            const customUrl = state.drawingPhotos[item.id];
-            const placeholderHtml = createPlaceholderSvg(item);
-
-            const pairs = [
-                {
-                    imgId: "lightboxFullImg",
-                    phId: "lightboxFullPlaceholder"
-                },
-                {
-                    imgId: "lightboxDesktopImg",
-                    phId: "lightboxDesktopPlaceholder"
-                },
-                {
-                    imgId: "lightboxLockscreenImg",
-                    phId: "lightboxLockscreenPlaceholder"
-                }
-            ];
-
-            pairs.forEach(({ imgId, phId }) => {
-                const imgEl = document.getElementById(imgId);
-                const phEl = document.getElementById(phId);
-                if (!imgEl || !phEl) return;
-
-                if (customUrl) {
-                    imgEl.src = customUrl;
-                    imgEl.alt = `${item.title} by Srivanth B`;
-                    imgEl.classList.remove("hidden");
-                    phEl.innerHTML = "";
-                    phEl.classList.add("hidden");
-                } else {
-                    imgEl.src = "";
-                    imgEl.classList.add("hidden");
-                    phEl.innerHTML = placeholderHtml;
-                    phEl.classList.remove("hidden");
-                }
-            });
-        }
-
-        /**
-         * Exports the currently previewed artwork/wallpaper view as a downloadable PNG file.
-         */
-        function exportCurrentViewAsPng() {
-            const item = DRAWINGS.find((d) => d.id === state.activeDrawingId);
-            const statusEl = document.getElementById("lightboxStatusText");
-            if (!item) return;
-
-            let targetWidth = 1200;
-            let targetHeight = 1500;
-            if (state.viewMode === "desktop") {
-                targetWidth = 1600;
-                targetHeight = 900;
-            } else if (state.viewMode === "lockscreen") {
-                targetWidth = 1080;
-                targetHeight = 1920;
-            }
-
-            const canvas = document.createElement("canvas");
-            canvas.width = targetWidth;
-            canvas.height = targetHeight;
-            const ctx = canvas.getContext("2d");
-            if (!ctx) return;
-
-            const customUrl = state.drawingPhotos[item.id];
-            const slug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-            const fileName = `srivanth-${slug || "drawing-" + item.id}-${state.viewMode}.png`;
-
-            const triggerDownload = () => {
-                try {
-                    const pngUrl = canvas.toDataURL("image/png");
-                    const link = document.createElement("a");
-                    link.download = fileName;
-                    link.href = pngUrl;
-                    document.body.appendChild(link);
-                    link.click();
-                    document.body.removeChild(link);
-                    if (statusEl) statusEl.textContent = `Exported ${fileName}`;
-                } catch (_) {
-                    if (statusEl) statusEl.textContent = "Unable to export PNG in this browser context.";
-                }
-            };
-
-            if (customUrl) {
-                const img = new Image();
-                img.onload = () => {
-                    ctx.fillStyle = "#0f172a";
-                    ctx.fillRect(0, 0, targetWidth, targetHeight);
-
-                    const imgRatio = img.naturalWidth / (img.naturalHeight || 1);
-                    const canvasRatio = targetWidth / targetHeight;
-                    let drawW = targetWidth;
-                    let drawH = targetHeight;
-                    let offsetX = 0;
-                    let offsetY = 0;
-
-                    if (imgRatio > canvasRatio) {
-                        drawH = targetHeight;
-                        drawW = drawH * imgRatio;
-                        offsetX = (targetWidth - drawW) / 2;
-                    } else {
-                        drawW = targetWidth;
-                        drawH = drawW / imgRatio;
-                        offsetY = (targetHeight - drawH) / 2;
-                    }
-
-                    ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-                    triggerDownload();
-                };
-                img.onerror = () => {
-                    if (statusEl) statusEl.textContent = "Could not load image for PNG export.";
-                };
-                img.src = customUrl;
-            } else {
-                const svgString = createPlaceholderSvg(item);
-                const svgBlob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
-                const blobUrl = URL.createObjectURL(svgBlob);
-                const img = new Image();
-                img.onload = () => {
-                    ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
-                    URL.revokeObjectURL(blobUrl);
-                    triggerDownload();
-                };
-                img.onerror = () => {
-                    URL.revokeObjectURL(blobUrl);
-                    if (statusEl) statusEl.textContent = "Could not render preview for PNG export.";
-                };
-                img.src = blobUrl;
-            }
-        }
-
-        // Boot application
-        document.addEventListener("DOMContentLoaded", () => {
-            initTheme();
-            initProfilePhoto();
-            loadSavedDrawingPhotos();
-            initFilters();
-            initLightbox();
-            renderDrawings();
-        });
-    </script>
+  </header>
+
+  <main class="container">
+    <section id="about" class="profile-card">
+      <img
+        class="profile-pic"
+        src="Srivanth Profile Photo.jpeg"
+        alt="Srivanth B profile photo"
+        onerror="this.style.display='none'"
+      />
+      <div>
+        <h2>Srivanth B</h2>
+        <div class="profile-meta">
+          <span class="pill">DOB: 27 July 2017</span>
+          <span class="pill">Class: 4th C</span>
+          <span class="pill">9 Original Drawings</span>
+        </div>
+        <p class="profile-desc">
+          Young artist sharing original hand-drawn wallpapers and sketches made from imagination and favorite characters.
+        </p>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="section-head">
+        <div>
+          <h1>Srivanth's Drawing Collection</h1>
+          <p>Click any drawing to preview in Full Artwork, 16:9 Desktop, or 9:16 Mobile Lockscreen view, or export as PNG.</p>
+        </div>
+        <div id="countLabel" style="font-size: 13px; color: var(--muted); font-weight: 600;">Showing 9 of 9 drawings</div>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group" id="categoryFilters">
+          <span class="filter-label">Category:</span>
+          <button class="chip active" data-cat="All" type="button">All</button>
+          <button class="chip" data-cat="Characters & Anime" type="button">Characters & Anime</button>
+          <button class="chip" data-cat="Nature & Mythology" type="button">Nature & Mythology</button>
+          <button class="chip" data-cat="Portraits" type="button">Portraits</button>
+        </div>
+        <div class="filter-group" id="ratioFilters">
+          <span class="filter-label">Ratio:</span>
+          <button class="chip active" data-ratio="All" type="button">All</button>
+          <button class="chip" data-ratio="16:9" type="button">16:9 Desktop</button>
+          <button class="chip" data-ratio="9:16" type="button">9:16 Lockscreen</button>
+        </div>
+      </div>
+
+      <div class="grid" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-top">
+        <strong id="modalTitle">Drawing Preview</strong>
+        <button class="btn" id="closeModal" type="button">Close</button>
+      </div>
+      <div class="filter-group" style="margin-bottom: 12px;">
+        <button class="chip active" data-mode="full" type="button">Full Artwork</button>
+        <button class="chip" data-mode="desktop" type="button">16:9 Desktop</button>
+        <button class="chip" data-mode="lockscreen" type="button">9:16 Lockscreen</button>
+        <button class="btn btn-primary" id="exportPngBtn" type="button">Export PNG</button>
+      </div>
+      <div class="preview-box" id="previewBox">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <p id="modalDesc" style="font-size: 14px; color: var(--muted);"></p>
+    </div>
+  </div>
+
+  <script>
+    const DRAWINGS = [
+      {
+        num: "#01",
+        title: "Dual-Color Split Warrior",
+        category: "Characters & Anime",
+        ratio: "9:16",
+        src: "dual-color-crimson-emerald-art-full.png",
+        desc: "Original hand-drawn wallpaper piece showcasing bold lines, shading, and creative character details."
+      },
+      {
+        num: "#02",
+        title: "Honeybee Pencil Sketch",
+        category: "Nature & Mythology",
+        ratio: "9:16",
+        src: "Bee.jpeg",
+        desc: "Hand-sketched illustration featuring expressive shapes and dynamic composition made for screen wallpapers."
+      },
+      {
+        num: "#03",
+        title: "Peacock & Blooms",
+        category: "Nature & Mythology",
+        ratio: "9:16",
+        src: "Peacock.jpeg",
+        desc: "Original pencil and color artwork crafted with care for a clean, eye-catching wallpaper look."
+      },
+      {
+        num: "#04",
+        title: "Naruto Sketch",
+        category: "Characters & Anime",
+        ratio: "9:16",
+        src: "Naruto.jpeg",
+        desc: "Custom hand-drawn scene blending playful details with strong outlines and contrast."
+      },
+      {
+        num: "#05",
+        title: "Krishna Art",
+        category: "Nature & Mythology",
+        ratio: "9:16",
+        src: "Krishna.jpeg",
+        desc: "Original artwork focused on imaginative forms, texture, and wallpaper-ready framing."
+      },
+      {
+        num: "#06",
+        title: "Hanuman Drawing",
+        category: "Nature & Mythology",
+        ratio: "16:9",
+        src: "Hanuman.jpeg",
+        desc: "Hand-drawn illustration capturing fun details and vibrant style for desktop or phone screens."
+      },
+      {
+        num: "#07",
+        title: "Goku Sketch",
+        category: "Characters & Anime",
+        ratio: "16:9",
+        src: "Goku.jpeg",
+        desc: "Original sketch work highlighting creative energy, neat linework, and personal artistic flair."
+      },
+      {
+        num: "#08",
+        title: "Dr. Doom",
+        category: "Portraits",
+        ratio: "16:9",
+        src: "DR.Doom.jpeg",
+        desc: "Custom hand-drawn wallpaper illustration designed to stand out cleanly on any display."
+      },
+      {
+        num: "#09",
+        title: "Iron Man",
+        category: "Portraits",
+        ratio: "16:9",
+        src: "Ironman.jpeg",
+        desc: "Original hand-drawn Iron Man wallpaper featuring iconic armor styling, heroic posture, and bold details."
+      }
+    ];
+
+    let activeCat = "All";
+    let activeRatio = "All";
+    let currentDrawing = null;
+
+    const grid = document.getElementById("galleryGrid");
+    const countLabel = document.getElementById("countLabel");
+    const themeToggle = document.getElementById("themeToggle");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalImg = document.getElementById("modalImg");
+    const modalDesc = document.getElementById("modalDesc");
+    const previewBox = document.getElementById("previewBox");
+    const closeModal = document.getElementById("closeModal");
+    const exportPngBtn = document.getElementById("exportPngBtn");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggle.textContent = document.body.classList.contains("dark") ? "Light" : "Dark";
+    });
+
+    function renderGrid() {
+      const filtered = DRAWINGS.filter((d) => {
+        const catOk = activeCat === "All" || d.category === activeCat;
+        const ratioOk = activeRatio === "All" || d.ratio === activeRatio;
+        return catOk && ratioOk;
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} of ${DRAWINGS.length} drawings`;
+
+      grid.innerHTML = filtered.map((d) => `
+        <article class="card" onclick="openPreview('${d.num}')">
+          <div class="thumb-wrap">
+            <img src="${encodeURI(d.src)}" alt="${d.title}" loading="lazy" />
+            <span class="badge-num">Drawing ${d.num}</span>
+            <span class="badge-ratio">${d.ratio}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">${d.category}</span>
+            <h3 class="card-title">${d.title}</h3>
+            <p class="card-desc">${d.desc}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    window.openPreview = function (num) {
+      const item = DRAWINGS.find((d) => d.num === num);
+      if (!item) return;
+      currentDrawing = item;
+      modalTitle.textContent = `Drawing ${item.num} — ${item.title}`;
+      modalImg.src = encodeURI(item.src);
+      modalImg.alt = item.title;
+      modalDesc.textContent = item.desc;
+      previewBox.className = "preview-box mode-full";
+      document.querySelectorAll("[data-mode]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mode === "full");
+      });
+      modalBackdrop.classList.add("open");
+    };
+
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        previewBox.className = `preview-box mode-${btn.dataset.mode}`;
+      });
+    });
+
+    closeModal.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    exportPngBtn.addEventListener("click", () => {
+      if (!currentDrawing) return;
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        const link = document.createElement("a");
+        link.download = `${currentDrawing.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      };
+      img.src = encodeURI(currentDrawing.src);
+    });
+
+    document.querySelectorAll("#categoryFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#categoryFilters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeCat = chip.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    document.querySelectorAll("#ratioFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#ratioFilters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeRatio = chip.dataset.ratio;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  </script>
 </body>
 </html>
